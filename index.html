@@ -611,10 +611,8 @@ function hook(ev){ try{
   const p=new URLSearchParams({test:"osanka",ev:ev,uid:t.uid,cid:cid,q1:ans.q1||"",q2:ans.q2||"",q3:ans.q3||"",init:t.raw,
     sdk:window.Telegram&&window.Telegram.WebApp?"1":"0",pf:(tg&&tg.platform)||"",hs:location.hash?"1":"0",rc:(qs.get("cid")||"").slice(0,30)});
   const url=KASSA+"?"+p.toString();
-  dbg(ev+" uid="+t.uid+" cid="+cid+" pf="+((tg&&tg.platform)||"-")+" sdk="+(window.Telegram&&window.Telegram.WebApp?1:0)+" ...");
-  try{ fetch(url,{mode:"no-cors",keepalive:true}).then(()=>dbg(ev+" ушло uid="+t.uid+" cid="+cid+" pf="+((tg&&tg.platform)||"-"))).catch(e=>{ dbg(ev+" fetch-ошибка "+e); new Image().src=url; }); }catch(e){ dbg(ev+" ошибка "+e); new Image().src=url; }
-}catch(e){ dbg("hook-ошибка "+e); } }
-function dbg(m){ try{ let d=document.getElementById("dbg"); if(!d){ d=document.createElement("div"); d.id="dbg"; d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;font:10px/1.3 monospace;color:#555;background:#fffd;padding:2px 4px;pointer-events:none;word-break:break-all"; document.body.appendChild(d); } d.textContent=m; }catch(e){} }
+  try{ fetch(url,{mode:"no-cors",keepalive:true}).catch(()=>{ new Image().src=url; }); }catch(e){ new Image().src=url; }
+}catch(e){} }
 function send(){
   hook("done"); hap("ok");
   const t=$("#toast"); t.classList.add("on");
